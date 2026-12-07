@@ -69,6 +69,7 @@
     }
     .input-with-btn input {
       flex: 1;
+      min-width: 0;
     }
     #quick-now-range {
       background: #0f172a;
@@ -291,7 +292,10 @@
     </div>
     <div class="field">
       <label for="startTime">Start Time <span style="color:#4b5563;font-size:10px;">(Local)</span></label>
-      <input id="startTime" type="datetime-local" required />
+      <div class="input-with-btn">
+        <input id="startTime" type="datetime-local" required />
+        <button type="button" id="set-end-time" class="secondary-btn">End +10m</button>
+      </div>
     </div>
     <div class="field">
       <label for="endTime">End Time <span style="color:#4b5563;font-size:10px;">(Local)</span></label>
@@ -429,6 +433,15 @@
     document.getElementById('toggle-debug').addEventListener('change', renderLogs);
     document.getElementById('toggle-report').addEventListener('change', renderLogs);
     document.getElementById('quick-now-range').addEventListener('click', setNowPlusMinusTenMinutes);
+    document.getElementById('set-end-time').addEventListener('click', () => {
+      const startInput = document.getElementById('startTime');
+      if (!startInput.value) {
+        startInput.reportValidity();
+        return;
+      }
+      const end = new Date(new Date(startInput.value).getTime() + 10 * 60 * 1000);
+      document.getElementById('endTime').value = toLocalDatetimeLocal(end);
+    });
     document.getElementById('copy-logs').addEventListener('click', copyLogs);
     document.getElementById('download-logs').addEventListener('click', downloadLogs);
     document.getElementById('scroll-top').addEventListener('click', () => {
